@@ -1,0 +1,22 @@
+# Runs the monitor on GitHub's servers, so no computer of yours has to stay on.
+# Copy to .github/workflows/vinted.yml in your own repository, change the search, and add the two secrets
+# APIFY_TOKEN and DISCORD_WEBHOOK_URL under Settings > Secrets and variables > Actions.
+# GitHub may start scheduled jobs some minutes late.
+name: Vinted monitor
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+concurrency: vinted-monitor
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install git+https://github.com/prathamesh-chavan-22/vinted-monitor
+      - run: vinted-monitor --term "levi's 501" --country DE --price-to 40
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

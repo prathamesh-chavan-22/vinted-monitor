@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vinted-monitor"
+version = "0.1.0"
+description = "Watch Vinted searches and get new listings and price drops in Discord or in your own Python code."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["vinted", "vinted-monitor", "vinted-scraper", "vinted-api", "discord", "reselling"]
+
+[project.urls]
+"Vinted Scraper on Apify" = "https://apify.com/xerneas_ftw/vinted"
+
+[project.scripts]
+vinted-monitor = "vinted_monitor.cli:run"
+
+[tool.setuptools]
+packages = ["vinted_monitor"]
