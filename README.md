@@ -68,7 +68,7 @@ Each item is a dict with `title`, `brand`, `size`, `condition`, `price`, `totalP
 Apify charges your account; this package is free.
 
 - $0.15 per 1,000 listings reported. Unchanged listings are free.
-- From 9 January 2027, also $0.20 per 1,000 searches checked.
+- From 9 January 2027, also $0.05 per 1,000 searches checked (it starts at $0.20 and is lowered the same day).
 
 | Monitor | Searches a month | Cost a month with both charges |
 |---|---|---|
