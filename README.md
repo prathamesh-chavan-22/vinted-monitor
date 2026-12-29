@@ -86,6 +86,26 @@ Apify's free plan includes $5 of usage a month. Prices can change: the [Store pa
 - Keep the token and the webhook URL secret. Anyone with the webhook URL can post in your channel.
 - It only reads public search pages. It does not log in, buy or message, and seller names are not collected.
 
+## Use it with Claude, Cursor and other AI apps (MCP)
+
+The Vinted Scraper behind this package works as a tool in any AI app that supports MCP, through Apify's own MCP server. Add this address as a remote MCP server (in Claude: a custom connector) and sign in to Apify when asked:
+
+```
+https://mcp.apify.com?tools=xerneas_ftw/vinted
+```
+
+In Claude Code:
+
+```bash
+claude mcp add --transport http apify "https://mcp.apify.com?tools=xerneas_ftw/vinted"
+```
+
+Then ask, for example:
+
+> Find 20 Levi's 501 listings on Vinted France under €30 and list the cheapest first.
+
+Each request starts a normal run in your Apify account at the usual price, so say how many results you want.
+
 ## FAQ
 
 **Is there an official Vinted API for this?** Vinted offers an integration for its Pro sellers. I know of no official API for searching listings.
